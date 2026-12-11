@@ -1,0 +1,15 @@
+iRAP Star Rating Demonstrator v3.10 (Urban preset), pedestrian Star Rating Score (SRS), one factor changed at a time.
+Reference: speed 50 km/h (limit, 85th percentile and mean all 50), sidewalk 0 to 1 m from road both sides, marked crossing,
+physical median 1 to 5 m, no street lighting, vehicle flow 20,000 AADT -> SRS 44.18 (2.3 stars).
+Read on 26 Nov 2026 straight from the model reply (not from the screen).
+Pedestrian star bands from the same reply: 5 stars below 3, 4 below 9, 3 below 24, 2 below 54, 1 below 200, 0 at 400 (log scale between).
+
+Speed (km/h):      30 7.8 | 40 19.8 | 50 44.2 | 60 133.1 | 70 188.0 | 80 221.0
+Sidewalk:          none 213.5 | poor quality 73.6 | medium quality 60.8 | 0 to 1 m 44.2 | 1 to 3 m 38.8 ; none on ONE side only 128.9
+Crossing:          no facility 58.9 | unmarked 58.9 | unmarked with refuge 36.8 | marked 44.2 | marked with refuge 29.5 | raised marked 32.4 | signalised 20.6
+Median:            centreline, double centreline, wide markings, turning lane 47.1 | physical median 44.2
+Street lighting:   present 35.3 (x0.80 of 44.2)
+Vehicle flow AADT: 2,000 15.1 | 5,000 20.0 | 10,000 30.9 | 20,000 44.2 | 40,000 63.3 | 60,000 63.3 (capped)
+Pedestrian flow (all 3 fields, 1 to 5 up to 900+): NO EFFECT on the pedestrian rating (iRAP scores risk per person on foot)
+Land use: no effect.
+Speed used = the higher of the posted limit and the 85th percentile operating speed (limit 50, op85 40 gives the 50 result; limit 50, op85 60 gives the 60 result).

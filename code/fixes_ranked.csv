@@ -1,0 +1,93 @@
+segment_id,road_name,mid_lat,mid_lon,fix,stars_before,stars_after,risk_before,risk_after,cost_lakh,benefit,priority,confidence,ped_activity,rank
+172853383_001,Hosur Road,12.9269951,77.616588,Raised zebra crossing,1,1,823.4,451.9,3.0,742.9,247.635,high,m,1
+1076239677_007,Hosur Road,12.9409573,77.6087261,Raised zebra crossing,1,1,769.5,422.4,3.0,694.3,231.434,high,m,2
+1148478046_005,Hosur Road,12.9487028,77.6061776,Raised zebra crossing,1,1,684.0,375.4,3.0,617.16,205.719,high,m,3
+172853383_001,Hosur Road,12.9269951,77.616588,Pedestrian refuge island,1,1,823.4,402.4,5.0,841.96,168.392,high,m,4
+1392550268_004,Doctor M H Marigowda Road,12.934621889858597,77.60982587217863,"Speed table, lower speed",1,2,116.4,52.1,1.5,200.28,133.522,medium,h,5
+1307247737_006,Hosur Road,12.9383763,77.6102549,Raised zebra crossing,1,1,350.5,192.4,3.0,316.25,105.415,medium,m,6
+191193144_003,Doctor M H Marigowda Road,12.9321223,77.6131896,"Speed table, lower speed",1,2,91.0,40.8,1.5,150.72,100.477,medium,h,7
+207470470_009,Doctor M H Marigowda Road,12.9456302,77.5959697,"Speed table, lower speed",1,2,91.0,40.8,1.5,139.26,92.841,medium,h,8
+172853382_000,Hosur Road,12.9227458,77.6193219,Build footpath,1,1,769.5,159.3,20.0,1830.59,91.53,high,h,9
+207470470_000,Doctor M H Marigowda Road,12.9384158,77.5984944,Raised zebra crossing,1,1,273.4,150.1,3.0,246.7,82.235,high,m,10
+1148478046_001,Hosur Road,12.945785799850068,77.60704748967765,Raised zebra crossing,1,1,266.1,146.0,3.0,240.06,80.02,high,m,11
+172853383_001,Hosur Road,12.9269951,77.616588,Build footpath,1,1,823.4,170.5,20.0,1305.82,65.291,high,m,12
+1148717038_000,Hosur Road,12.9204515,77.6207247,Pedestrian refuge island,1,1,282.0,183.3,5.0,321.25,64.25,medium,h,13
+1076239677_007,Hosur Road,12.9409573,77.6087261,Build footpath,1,1,769.5,159.3,20.0,1220.4,61.02,high,m,14
+1307247737_000,Hosur Road,12.943729,77.6077356,Build footpath,1,1,769.5,159.3,20.0,1220.4,61.02,high,m,15
+1307247737_001,Hosur Road,12.9425609,77.6080874,Build footpath,1,1,769.5,159.3,20.0,1220.4,61.02,high,m,16
+1307247738_000,Hosur Road,12.9440003,77.6076548,Build footpath,1,1,769.5,159.3,1.06,64.68,61.02,high,m,17
+207470470_000,Doctor M H Marigowda Road,12.9384158,77.5984944,Pedestrian refuge island,1,1,273.4,133.6,5.0,279.6,55.92,high,m,18
+160334705_002,Hosur Road,12.927251918630603,77.61657729391791,Build footpath,1,1,684.0,141.6,20.0,1084.8,54.24,high,m,19
+1148478046_005,Hosur Road,12.9487028,77.6061776,Build footpath,1,1,684.0,141.6,20.0,1084.8,54.24,high,m,20
+688824218_002,Hosur Road,12.9234331,77.6187935,Raised zebra crossing,1,1,141.6,77.7,3.0,149.5,49.833,high,m,21
+638928397_003,Doctor M H Marigowda Road,12.946394,77.5950782,Pedestrian refuge island,1,1,273.4,133.6,5.0,244.37,48.874,medium,m,22
+1509732602_000,Hosur Road,12.9519259,77.6052282,Zebra crossing with signs,2,2,45.1,33.9,0.5,22.38,44.757,high,m,23
+464465165_001,Hosur Road,12.9209276,77.6202958,Pedestrian refuge island,1,1,282.0,183.3,5.0,212.59,42.518,medium,h,24
+128443958_000,Hosur Road,12.9501192,77.6057426,Build footpath,1,1,823.4,170.5,5.9,192.61,32.646,medium,l,25
+1148478046_006,Hosur Road,12.9497097,77.6058519,Build footpath,1,1,792.6,164.1,14.6,458.81,31.425,medium,l,26
+328835371_000,Hosur Road,12.9307504,77.6143862,Build footpath,1,1,769.5,159.3,20.0,610.2,30.51,high,l,27
+363621124_000,Hosur Road,12.9313406,77.6140453,Build footpath,1,1,769.5,159.3,8.0,244.08,30.51,high,l,28
+1076239677_005,Hosur Road,12.9388857,77.6098307,Build footpath,1,1,769.5,159.3,20.0,610.2,30.51,high,l,29
+1076239677_006,Hosur Road,12.9398885,77.6093074,Build footpath,1,1,769.5,159.3,20.0,610.2,30.51,high,l,30
+191193142_003,Doctor M H Marigowda Road,12.9360709,77.607673,Pedestrian refuge island,1,2,94.5,46.2,5.0,145.01,29.002,high,h,31
+92196675_000,Hosur Road,12.9344425,77.6122378,Repair or widen footpath,1,1,274.0,164.1,3.26,89.72,27.487,medium,h,32
+160334705_003,Hosur Road,12.926474514749469,77.61704118321347,Build footpath,1,1,684.0,141.6,20.0,542.4,27.12,high,l,33
+430154367_001,Hosur Road,12.9484816,77.6063386,Build footpath,1,1,684.0,141.6,20.0,542.4,27.12,high,l,34
+1148478046_002,Hosur Road,12.9462775,77.6069019,Build footpath,1,1,684.0,141.6,20.0,542.4,27.12,high,l,35
+1148478046_004,Hosur Road,12.9483758994314,77.60627317049074,Build footpath,1,1,684.0,141.6,20.0,542.4,27.12,high,l,36
+1307247737_005,Hosur Road,12.9390803,77.6098663,Build footpath,1,1,684.0,141.6,20.0,542.4,27.12,high,l,37
+1474602676_000,Hosur Road,12.9316547,77.6138662,Build footpath,1,1,684.0,141.6,4.3,116.62,27.12,high,l,38
+207470470_000,Doctor M H Marigowda Road,12.9384158,77.5984944,Build footpath,1,1,273.4,56.6,20.0,433.64,21.682,high,m,39
+638928397_003,Doctor M H Marigowda Road,12.946394,77.5950782,Build footpath,1,1,273.4,56.6,17.48,379.0,21.682,medium,m,40
+1414820182_000,Doctor M H Marigowda Road,12.9458941,77.5957037,Build footpath,1,1,273.4,56.6,3.48,75.45,21.682,medium,m,41
+191193142_001,Doctor M H Marigowda Road,12.936522,77.6062346,Build footpath,1,1,263.2,54.5,20.0,417.43,20.871,medium,m,42
+1414820181_000,Doctor M H Marigowda Road,12.9459107,77.5955342,Build footpath,1,1,263.2,54.5,3.82,79.73,20.871,medium,m,43
+558769473_000,Hosur Road,12.934403,77.6122579,Repair or widen footpath,1,1,206.1,123.4,1.31,27.03,20.667,medium,h,44
+558769486_002,Hosur Road,12.931978000291512,77.61369668089999,Repair or widen footpath,1,1,274.0,164.1,14.26,261.23,18.325,medium,m,45
+1076239677_009,Hosur Road,12.9420078,77.6082097,Repair or widen footpath,1,1,266.1,159.3,10.68,190.01,17.791,high,m,46
+1148478046_001,Hosur Road,12.945785799850068,77.60704748967765,Repair or widen footpath,1,1,266.1,159.3,12.0,213.49,17.791,high,m,47
+1307648280_000,Hosur Road,12.9429515,77.607875,Repair or widen footpath,1,1,266.1,159.3,12.0,213.49,17.791,high,m,48
+160334705_004,Hosur Road,12.9262516,77.6171742,Repair or widen footpath,1,1,236.5,141.6,6.62,104.75,15.814,high,m,49
+1318033032_003,Doctor M H Marigowda Road,12.9363638,77.606663,Build footpath,1,2,197.9,41.0,20.0,313.86,15.693,medium,m,50
+207470470_007,Doctor M H Marigowda Road,12.9438437,77.5971176,Pedestrian refuge island,1,2,56.6,27.7,5.0,57.89,11.578,high,m,51
+1331247892_000,Hosur Road,12.9211609,77.6201733,Pedestrian refuge island,1,1,282.0,183.3,5.0,53.59,10.718,medium,h,52
+1318033032_006,Doctor M H Marigowda Road,12.936819561570351,77.60365914823339,Build footpath,1,1,263.2,54.5,21.56,224.99,10.436,medium,l,53
+1414820182_000,Doctor M H Marigowda Road,12.9458941,77.5957037,Pedestrian refuge island,1,1,273.4,133.6,5.0,48.65,9.73,medium,m,54
+1459499822_000,Hosur Road,12.9295762,77.61503,Repair or widen footpath,1,1,284.7,170.5,0.71,6.74,9.518,high,l,55
+191193142_003,Doctor M H Marigowda Road,12.9360709,77.607673,Repair or widen footpath,1,1,94.5,56.6,12.0,113.79,9.482,high,h,56
+1298979615_000,Doctor M H Marigowda Road,12.9368137,77.6042462,Build footpath,1,2,234.0,48.4,16.56,153.61,9.276,medium,l,57
+133764735_000,Dr. M H Marigowda Road,12.93167,77.6136342,Repair or widen footpath,1,1,91.0,54.5,6.62,60.46,9.128,medium,h,58
+191193144_003,Doctor M H Marigowda Road,12.9321223,77.6131896,Repair or widen footpath,1,1,91.0,54.5,12.0,109.53,9.128,medium,h,59
+207470470_009,Doctor M H Marigowda Road,12.9456302,77.5959697,Repair or widen footpath,1,1,91.0,54.5,11.09,101.21,9.128,medium,h,60
+1318033032_000,Doctor M H Marigowda Road,12.935257754237668,77.60887362210053,Repair or widen footpath,1,1,91.0,54.5,12.0,109.53,9.128,medium,h,61
+1314670271_005,Doctor M H Marigowda Road,12.9383152,77.5986832,Build footpath,1,2,227.1,47.0,24.28,218.67,9.006,high,l,62
+1318033032_005,Doctor M H Marigowda Road,12.9366206,77.6050024,Build footpath,1,2,227.1,47.0,20.0,180.12,9.006,high,l,63
+464465166_001,Hosur Road,12.9257676,77.6172519,Pedestrian refuge island,2,3,48.3,23.6,5.0,39.72,7.944,high,m,64
+160334705_001,Hosur Road,12.928029322511739,77.61611340462235,Repair or widen footpath,1,1,236.5,141.6,12.0,94.88,7.907,high,l,65
+1307247737_003,Hosur Road,12.9411862,77.6087485,Repair or widen footpath,1,1,236.5,141.6,12.0,94.88,7.907,high,l,66
+1314361330_000,Doctor M H Marigowda Road,12.9368446,77.6040149,Build footpath,1,2,170.8,35.4,9.12,61.76,6.771,high,l,67
+191193142_005,Doctor M H Marigowda Road,12.9349638,77.6094868,Pedestrian refuge island,2,2,50.3,24.6,5.0,32.67,6.535,high,m,68
+1314670271_003,Doctor M H Marigowda Road,12.9399597,77.5976962,Repair or widen footpath,1,1,91.0,54.5,12.0,73.02,6.085,medium,m,69
+1392550268_003,Doctor M H Marigowda Road,12.9336919,77.611057,Repair or widen footpath,1,1,91.0,54.5,12.0,73.02,6.085,medium,m,70
+1539998005_000,Doctor M H Marigowda Road,12.9346906,77.6097357,Repair or widen footpath,1,1,91.0,54.5,1.03,6.28,6.085,medium,m,71
+1539998006_000,Doctor M H Marigowda Road,12.9347148,77.6098504,Repair or widen footpath,1,1,91.0,54.5,1.02,6.21,6.085,medium,m,72
+1539998007_000,Doctor M H Marigowda Road,12.9346253,77.6099664,Repair or widen footpath,1,1,91.0,54.5,1.19,7.23,6.085,medium,m,73
+1318033032_001,Doctor M H Marigowda Road,12.9354069,77.6086458,Repair or widen footpath,1,2,88.4,52.9,12.0,70.9,5.908,high,m,74
+191193144_002,Doctor M H Marigowda Road,12.9327649,77.6123657,Repair or widen footpath,1,2,80.9,48.4,12.0,64.91,5.409,medium,m,75
+1392550271_000,Doctor M H Marigowda Road,12.934847,77.6096669,Repair or widen footpath,1,2,80.9,48.4,2.0,10.84,5.409,medium,m,76
+207470470_006,Doctor M H Marigowda Road,12.9432144,77.5972343,Pedestrian refuge island,2,2,37.8,24.6,5.0,26.48,5.297,high,m,77
+464465166_001,Hosur Road,12.9257676,77.6172519,Build footpath,2,3,48.3,10.0,16.1,61.6,3.826,high,m,78
+1306891850_000,Hosur Road,12.9505764,77.6055594,Build footpath,2,3,45.1,9.3,18.04,64.51,3.576,high,m,79
+1509732602_000,Hosur Road,12.9519259,77.6052282,Build footpath,2,3,45.1,9.3,20.0,71.52,3.576,high,m,80
+1509732602_001,Hosur Road,12.950947,77.6054998,Build footpath,2,3,45.1,9.3,20.0,71.52,3.576,high,m,81
+1509732600_001,Hosur Road,12.9535491,77.6053637,Build footpath,2,3,48.3,10.0,20.0,38.26,1.913,high,l,82
+1509732600_002,Hosur Road,12.9531983,77.6053274,Build footpath,2,3,46.4,9.6,9.72,17.9,1.842,high,l,83
+1509732600_000,Hosur Road,12.954718,77.6055129,Build footpath,2,3,45.1,9.3,20.0,35.76,1.788,high,l,84
+1509732602_002,Hosur Road,12.9506717,77.6055946,Build footpath,2,3,45.1,9.3,10.54,18.85,1.788,high,l,85
+464465166_000,Hosur Road,12.9250887,77.6176814,Build footpath,2,4,41.3,8.5,20.0,32.74,1.637,medium,l,86
+1509734438_000,Hosur Road,12.9528792,77.6051949,Repair or widen footpath,3,3,16.1,9.6,3.43,3.69,1.074,medium,m,87
+1509734440_000,Hosur Road,12.9525254,77.6052678,Repair or widen footpath,3,3,15.6,9.3,1.98,2.06,1.043,high,m,88
+1082927840_001,Hosur Road,12.9546429,77.6053976,Repair or widen footpath,3,3,16.7,10.0,12.0,6.69,0.558,high,l,89
+1082927840_002,Hosur Road,12.9549682,77.6054507,Repair or widen footpath,3,3,16.7,10.0,12.0,6.69,0.558,high,l,90
+1509734439_000,Hosur Road,12.9528733,77.6052928,Repair or widen footpath,3,3,16.7,10.0,3.36,1.87,0.558,high,l,91
+1509734441_000,Hosur Road,12.9525299,77.6051781,Repair or widen footpath,3,3,16.1,9.6,2.03,1.09,0.537,medium,l,92

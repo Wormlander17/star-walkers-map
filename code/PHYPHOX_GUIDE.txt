@@ -1,0 +1,25 @@
+How to record real hard braking data with phyphox (about 5 minutes of setup)
+
+What you need: any phone, the free phyphox app, a mount so the phone stays put, and a driver or rider
+on the corridor (a teammate in Bengaluru, a cab or auto driver, or a delivery rider who agrees).
+
+1. Open phyphox and choose "Location (GPS)". Allow location access. Phone outdoors with a clear view of the sky.
+2. Start recording before the trip, stop at the end. One trip = one file.
+3. Tap the three dots, Export data, choose CSV, and share the file to yourself.
+4. Put all trip files in a folder named near_miss_trips next to star_map_data.
+5. Run:  python near_miss.py near_miss_trips star_map_data near_miss
+   Output: near_miss_events.csv (each event) and near_miss_by_segment.csv (count per 100 m piece).
+6. To show real data on the map: in build_page.py change demo_nm_by_segment.csv to near_miss_by_segment.csv,
+   and set nmmeta to {"demo": False, "trips": <number of trips>, "km": <km driven from the printout>}. Then run build_page.py.
+
+The script needs these columns (names are matched loosely): Time, Latitude, Longitude, Velocity or Speed.
+A hard braking event = speed drops 2.5 m/s or more in 1 second, starting at 5 m/s or faster.
+
+Important limits to state in the submission:
+- Hard braking is a proxy for near misses, not a count of them. Stop and go traffic and speed bumps also cause it.
+- GPS at 1 Hz is coarse, so events are placed within about 10 to 25 m.
+- More trips per piece means a more trustworthy count. Aim for 10 or more passes per direction.
+- Only drivers who agree to take part. Share only counts per road piece, never individual routes or times (privacy).
+- Quick test anywhere: record one trip in Gothenburg and run the script with that city's roads to prove the method on real files.
+
+Operating speed: near_miss.py also writes <prefix>_speed_by_segment.csv (85th percentile speed per piece). If you save real trips with the prefix near_miss, score.py uses these measured speeds instead of the posted limit for pieces with 30 or more samples. Do not copy the demo file into that name.

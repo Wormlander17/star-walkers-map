@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedestrian Star Map, Hosur Road and Marigowda Road, Bengaluru</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#faf7f0; --card:#ffffff; --line:#e6e0d3; --ink:#1f1d19; --ink2:#5f5a50; --ink3:#8a8478;
+  --s5:#84b9f3; --s4:#519ced; --s3:#257de0; --s2:#1757ac; --s1:#0e3d7e; --none:#a9a396;
+  --accent:#b4451f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:22px;line-height:1.25;margin:0 0 6px}
+h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--ink2);margin:0 0 18px;max-width:780px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .n{font-size:26px;font-weight:650;line-height:1.15}
+.kpi .l{font-size:13px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mapbox{position:relative}
+@media(min-width:901px){#mapcard{position:sticky;top:12px}}
+svg.map{width:100%;height:auto;display:block;background:#fdfcf8;border-radius:8px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:7px;max-width:240px;display:none;z-index:5;line-height:1.35}
+.demo{background:#fff3e6;border:1px solid #e0a46b;border-radius:10px;padding:9px 13px;margin-bottom:14px;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 8px}
+.seg button{font:inherit;font-size:13.5px;border:0;background:#fff;padding:5px 12px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px 4px 8px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.chip i{display:inline-block;width:18px;height:6px;border-radius:3px}
+.chip.none i{background:repeating-linear-gradient(90deg,var(--none) 0 4px,transparent 4px 7px)}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px;font-size:13px;color:var(--ink2)}
+.stars{letter-spacing:1px;font-size:17px}
+.badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-left:6px;color:var(--ink2);background:#fbf9f3}
+.sel img{width:100%;height:auto;border-radius:8px;display:block;background:#eee}
+.cap{font-size:12px;color:var(--ink3);margin:4px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+#fixtable td:last-child{white-space:nowrap}
+th{font-weight:600;color:var(--ink2);font-size:12.5px}
+.kv td:first-child{color:var(--ink2);width:44%}
+.fixrow{cursor:pointer}
+.fixrow:hover{background:#faf6ea}
+.num{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:600}
+.bar{display:flex;height:26px;gap:2px;margin:8px 0 6px}
+.bar div{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:600;min-width:8px;overflow:hidden}
+.bar div.l{color:var(--ink)}
+.hbar{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;margin:6px 0;font-size:13.5px}
+.hbar .t{height:12px;background:#efeadc;border-radius:3px;overflow:hidden}
+.hbar .t div{height:100%;background:var(--s2);border-radius:3px}
+.note{font-size:13px;color:var(--ink2)}
+.note li{margin:3px 0}
+.hint{color:var(--ink2);font-size:14px;padding:6px 2px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+.scroll{max-height:360px;overflow:auto;margin-top:8px}
+a{color:#1757ac}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}}
+.foot{font-size:12px;color:var(--ink3);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Pedestrian Star Map: Hosur Road and Dr M H Marigowda Road, Bengaluru</h1>
+  <p class="sub">Free street photos go in, a safety star rating for people on foot comes out, with a ranked list of cheap fixes for city engineers. Prototype for WFEO Hackathon 2027, Challenge 3. Stars use iRAP's pedestrian star bands with multipliers read from the iRAP Star Rating Demonstrator. It is an estimate from photos, not an official iRAP rating.</p>
+
+  <div class="demo" id="demo" style="display:none"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card" id="mapcard">
+      <h2 id="maph">Star rating for people walking, by road piece (up to 100 m)</h2>
+      <div class="seg" id="modes" role="group" aria-label="Colour the map by"><button type="button" data-m="stars" aria-pressed="true">Star rating</button><button type="button" data-m="brake" aria-pressed="false">Hard braking events</button></div>
+      <div class="mapbox" id="mapbox"><svg class="map" id="map" role="img" aria-label="Map of road pieces coloured by pedestrian star rating"></svg><div class="tip" id="tip"></div></div>
+      <div class="legend" id="legend" aria-label="Filter by star rating"></div>
+      <div class="ctrl">
+        <label><input type="checkbox" id="showfix" checked> Show the top fixes on the map</label>
+        <span>Click a road piece for its photo and details. Darker blue means lower stars.</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="card sel" id="selcard"><div class="hint">Click any road piece on the map to see its photo, what the photos showed, and the cheapest fixes for it.</div></div>
+      <div class="card" style="margin-top:14px">
+        <h2>Top fixes, best value first</h2>
+        <div class="note" style="margin:-4px 0 8px">Ranked by risk reduced, times how many people walk there, per rupee. Risk cut is the drop in the piece risk score (the number of people walking does not change stars, because iRAP rates risk per person, but it does move a piece up this list). Costs are planning assumptions. Click a row to find it on the map.</div>
+        <table id="fixtable"><thead><tr><th></th><th>Fix</th><th>Risk cut</th><th>Cost</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <h2>How much of the road sits at each star level</h2>
+      <div class="bar" id="starbar" role="img"></div>
+      <div class="note" id="starbarnote"></div>
+    </div>
+    <div class="card">
+      <h2>What the photos showed about footpaths</h2>
+      <div id="fpbars"></div>
+      <div class="note">Three photos per piece cannot prove a footpath is missing, so "could not tell" is kept separate and scored with a cautious middle value.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>How this was made, and what it cannot do yet</h2>
+    <ul class="note">
+      <li><b>Road shapes and speed limits</b> come from OpenStreetMap and are cut into pieces of up to 100 m. Many pieces are shorter because they sit at road ends and junctions. The posted limit is used as speed. iRAP uses the real operating speed, and on a jammed road that is lower, so risk may be overstated. Real GPS trips replace the posted limit where available.</li>
+      <li><b>Photos</b> are free crowd photos from Mapillary. Each piece gets up to 3 photos taken within 15 m of it, newest first. Many photos are from 2016 and 2017, so the page shows the photo date.</li>
+      <li><b>Label check:</b> a person who did not see our labels labelled 30 random pieces from the same photos. On footpaths we agree on 13 of 30 pieces, and on 11 of 14 where both of us gave a clear answer. Most of the gap is that the AI answered "could not tell" on 15 of the 30 and the person on only 3. In the cases we looked at, the photos really did not show a footpath, so "could not tell" is the careful answer. The person found 3 skywalks we had missed and we corrected them. The weakest label is how many people walk (agreement 13 of 30, the AI said "some" or "many" more often than the person), so it is used only to rank fixes and never to set stars. Only these 30 pieces were checked by a person.</li>
+      <li><b>An AI vision step</b> answers simple questions about each piece: footpath, marked crossing, median, street lights, how many people walk. When the photos cannot show something, the answer is "could not tell", not a guess.</li>
+      <li id="starnote"><b>Stars</b> use the iRAP v3.10 pedestrian star bands. The score is speed times footpath, crossing, median and street lighting, with every multiplier read from the iRAP Star Rating Demonstrator by changing one thing at a time. On 10 test streets we match the Demonstrator's whole star in 10 of 10 cases (the four combined cases run up to 1.6 times too high, but only where the street is already 1 star). Photos cannot show how many vehicles use a road, so every piece assumes 20,000 vehicles a day. This is an iRAP inspired estimate, not an official iRAP rating, so compare pieces with each other.</li>
+      <li><b>Confidence</b> is high, medium or low depending on how many answers were clear, photo quality and photo age. Low confidence pieces need an engineer to visit before spending money.</li>
+      <li><b>Not included yet:</b> real hard braking recordings (the braking layer uses demo data until real phone trips are added), traffic volumes, crash records, and rating for cyclists or vehicle occupants.</li>
+    </ul>
+  </div>
+
+  <details class="card">
+    <summary>Table view of all road pieces</summary>
+    <div class="scroll"><table id="alltable"><thead><tr><th>Road</th><th>Piece</th><th>Stars</th><th>Confidence</th><th>Footpath</th><th>Crossing</th><th>Median</th><th>Limit</th></tr></thead><tbody></tbody></table></div>
+  </details>
+
+  <p class="foot" id="costnote"><b>Cost note.</b> New footpath: Rs 0.9 crore per km (a 2016 BBMP model footpath figure, so older prices) to Rs 2 crore per km (BBMP budget of Rs 273 crore for 110 km of footpaths plus 44 km of asphalt). Crossing marking was loosely cross checked with a Mumbai marking tender rate. Speed table, raised crossing, refuge island and footpath repair costs are our assumptions, not BBMP rates. The skywalk figure is from Deccan Herald. BBMP was still preparing a Bengaluru specific schedule of rates in 2025, so a real estimate needs the current rates from the BBMP engineers.</p>
+  <p class="foot">Photos: Images from Mapillary contributors, CC BY-SA 4.0. Road data: &copy; OpenStreetMap contributors, ODbL.</p>
+</div>
+
+<script>
+(function(){
+var COLORS={5:"#9cc6f4",4:"#5aa0ee",3:"#2b7fe0",2:"#1a63c2",1:"#06173a"};
+var STAR_TXT={1:"1 star",2:"2 stars",3:"3 stars",4:"4 stars",5:"5 stars"};
+var FP_TXT={y:"Footpath seen",p:"Damaged, partial or blocked",n:"No footpath seen",u:"Could not tell from photos"};
+var CR_TXT={y:"Zebra crossing seen",b:"Footbridge seen nearby",u:"None seen in photos"};
+var MD_TXT={y:"Median or barrier seen",n:"No median seen",u:"Could not tell"};
+var LI_TXT={y:"Light poles seen",n:"No lights seen",u:"Could not tell (daytime photos)"};
+var PD_TXT={l:"Few people",m:"Some people",h:"Many people"};
+var Q_TXT={g:"Road clearly visible",p:"Poor view (blocked or dark)"};
+var SPACED={"Raised zebra crossing":1,"Zebra crossing with signs":1,"Speed table, lower speed":1};
+var SKYWALK_LAKH=72.5;
+
+var D=null, svg=document.getElementById("map"), NS="http://www.w3.org/2000/svg";
+var state={sel:null,filter:null,showfix:true,mode:"stars"};
+var BCOL=["#d9d2bf","#f4c08f","#e58a43","#a8420f"];
+function bbin(s){var n=s.nm||0;return n===0?0:(n===1?1:(n<=3?2:3));}
+var BTXT=["0 events","1 event","2 to 3 events","4 or more events"];
+var proj={}, segEls={}, markerEls={};
+
+function starGlyph(n){var s="";for(var i=1;i<=5;i++)s+=(i<=n?"★":"☆");return s;}
+function money(l){return l>=100?("Rs "+(l/100).toFixed(2).replace(/\.?0+$/,"")+" crore"):("Rs "+(Math.round(l*10)/10)+" lakh");}
+function el(tag,attrs,text){var e=document.createElement(tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function sv(tag,attrs){var e=document.createElementNS(NS,tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function shortId(id){return id.length>8?id.slice(-8):id;}
+
+function load(){
+  if(window.STAR_DATA){init(window.STAR_DATA);return;}
+  fetch("data/segments.json").then(function(r){return r.json();}).then(init).catch(function(){
+    document.getElementById("selcard").textContent="The data file could not be loaded.";
+  });
+}
+
+function init(data){
+  D=data;
+  var minLon=1e9,maxLon=-1e9,minLat=1e9,maxLat=-1e9;
+  D.segments.forEach(function(s){s.coords.forEach(function(c){minLon=Math.min(minLon,c[0]);maxLon=Math.max(maxLon,c[0]);minLat=Math.min(minLat,c[1]);maxLat=Math.max(maxLat,c[1]);});});
+  var lat0=(minLat+maxLat)/2, kx=Math.cos(lat0*Math.PI/180), W=1000, pad=34;
+  var S=(W-2*pad)/((maxLon-minLon)*kx);
+  var H=(maxLat-minLat)*S+2*pad;
+  proj={S:S,pxPerM:S/110540,pad:pad,minLon:minLon,maxLat:maxLat,kx:kx,W:W,H:H};
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  D.segments.forEach(function(s){s.pts=s.coords.map(function(c){return [pad+(c[0]-minLon)*kx*S, pad+(maxLat-c[1])*S];});
+    var mid=s.pts[Math.floor(s.pts.length/2)];s.mx=mid[0];s.my=mid[1];});
+  if(D.nmMeta){var db=document.getElementById("demo");db.style.display="";db.textContent=D.nmMeta.demo?("DEMO DATA: the hard braking layer uses "+D.nmMeta.trips+" simulated test trips, not real measurements. It only shows that the method works. Real phone recordings from the corridor replace it."):("Hard braking events from "+D.nmMeta.trips+" phone recordings ("+D.nmMeta.km+" km driven).");}else{document.getElementById("modes").style.display="none";}
+  Array.prototype.forEach.call(document.querySelectorAll("#modes button"),function(b){b.addEventListener("click",function(){state.mode=b.getAttribute("data-m");state.filter=null;Array.prototype.forEach.call(document.querySelectorAll("#modes button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});drawLegend();applyView();document.getElementById("maph").textContent=state.mode==="stars"?"Star rating for people walking, by road piece (up to 100 m)":"Hard braking events by road piece (up to 100 m)";});});
+  document.getElementById("starnote").appendChild(document.createTextNode(" Sensitivity: if the roads carry 10,000 vehicles a day instead, "+D.sens.lo+"% of the length is at 1 star; at 40,000 it is "+D.sens.hi+"% (we show "+D.sens.base+"% at 20,000). The ranking of pieces and fixes does not change."));
+  drawMap();drawKpis();drawLegend();drawFixTable();drawBars();drawAllTable();
+  document.getElementById("showfix").addEventListener("change",function(e){state.showfix=e.target.checked;applyView();});
+  svg.addEventListener("click",function(e){if(e.target===svg)select(null);});
+}
+
+function pathD(pts){return pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");}
+
+function drawMap(){
+  svg.innerHTML="";
+  var g=sv("g",{id:"segs"});svg.appendChild(g);
+  // scale bar and north
+  var sb=sv("g",{transform:"translate(40,"+(proj.H-22)+")"});
+  var len=500*proj.pxPerM;
+  sb.appendChild(sv("line",{x1:0,y1:0,x2:len,y2:0,stroke:"#5f5a50","stroke-width":2}));
+  sb.appendChild(sv("line",{x1:0,y1:-4,x2:0,y2:4,stroke:"#5f5a50","stroke-width":2}));
+  sb.appendChild(sv("line",{x1:len,y1:-4,x2:len,y2:4,stroke:"#5f5a50","stroke-width":2}));
+  var t=sv("text",{x:len+8,y:4,"font-size":12,fill:"#5f5a50"});t.textContent="500 m";sb.appendChild(t);
+  svg.appendChild(sb);
+  var nt=sv("text",{x:proj.W-34,y:34,"font-size":13,fill:"#5f5a50","text-anchor":"middle"});nt.textContent="N";svg.appendChild(nt);
+  svg.appendChild(sv("path",{d:"M"+(proj.W-34)+" 40 l0 22 M"+(proj.W-34)+" 40 l-4 7 M"+(proj.W-34)+" 40 l4 7",stroke:"#5f5a50","stroke-width":1.6,fill:"none"}));
+
+  D.segments.forEach(function(s,i){
+    var grp=sv("g",{"data-i":i});
+    var d=pathD(s.pts);
+    var vis=sv("path",{d:d,fill:"none","stroke-linecap":"round","stroke-linejoin":"round","stroke-width":s.scored?5:4,stroke:s.scored?COLORS[s.stars]:"#a9a396"});
+    if(!s.scored)vis.setAttribute("stroke-dasharray","3 6");
+    var hit=sv("path",{d:d,fill:"none",stroke:"transparent","stroke-width":16,"stroke-linecap":"round",style:"cursor:pointer"});
+    hit.addEventListener("mouseenter",function(e){showTip(e,s);});
+    hit.addEventListener("mousemove",function(e){moveTip(e);});
+    hit.addEventListener("mouseleave",hideTip);
+    hit.addEventListener("click",function(ev){ev.stopPropagation();select(i);});
+    grp.appendChild(vis);grp.appendChild(hit);g.appendChild(grp);
+    segEls[i]={grp:grp,vis:vis};
+  });
+  // selected highlight layer and fix markers
+  var hl=sv("g",{id:"hl"});svg.appendChild(hl);
+  var mk=sv("g",{id:"markers"});svg.appendChild(mk);
+  D.fixes.slice(0,D.topN).forEach(function(f,k){
+    var s=D.segments[f.si];
+    var c=sv("g",{transform:"translate("+s.mx.toFixed(1)+","+s.my.toFixed(1)+")",style:"cursor:pointer"});
+    c.appendChild(sv("circle",{r:11,fill:"#1f1d19",stroke:"#ffffff","stroke-width":2.5}));
+    var tx=sv("text",{y:4,"font-size":12,"font-weight":700,fill:"#ffffff","text-anchor":"middle"});tx.textContent=String(k+1);
+    c.appendChild(tx);
+    c.addEventListener("click",function(ev){ev.stopPropagation();select(f.si);});
+    c.addEventListener("mouseenter",function(e){showTipText(e,"Fix "+(k+1)+": "+f.fix+" ("+money(f.cost)+")");});
+    c.addEventListener("mousemove",moveTip);c.addEventListener("mouseleave",hideTip);
+    mk.appendChild(c);markerEls[k]=c;
+  });
+  // road names
+  var byRoad={};
+  D.segments.forEach(function(s){(byRoad[s.road]=byRoad[s.road]||[]).push(s);});
+  Object.keys(byRoad).forEach(function(r){
+    var arr=byRoad[r];if(arr.length<8)return;
+    var s=arr[Math.floor(arr.length*0.25)];
+    var a=s.pts[0],b=s.pts[s.pts.length-1];
+    var ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(ang>90||ang<-90)ang+=180;
+    var tx=sv("text",{x:s.mx,y:s.my-12,"font-size":13,"font-weight":600,fill:"#5f5a50",transform:"rotate("+ang.toFixed(1)+" "+s.mx.toFixed(1)+" "+(s.my-12).toFixed(1)+")","text-anchor":"middle",style:"pointer-events:none;paint-order:stroke;stroke:#fdfcf8;stroke-width:4px"});
+    tx.textContent=r;svg.appendChild(tx);
+  });
+  applyView();
+}
+
+function applyView(){
+  D.segments.forEach(function(s,i){
+    var on;
+    if(state.mode==="stars"){
+      on=state.filter==null||(state.filter==="none"?!s.scored:(s.scored&&s.stars===state.filter));
+      segEls[i].vis.setAttribute("stroke",s.scored?COLORS[s.stars]:"#a9a396");
+    }else{
+      on=state.filter==null||bbin(s)===state.filter;
+      segEls[i].vis.setAttribute("stroke",BCOL[bbin(s)]);
+    }
+    segEls[i].vis.setAttribute("opacity",on?1:0.18);
+  });
+  document.getElementById("markers").style.display=state.showfix?"":"none";
+  var hl=document.getElementById("hl");hl.innerHTML="";
+  if(state.sel!=null){var s=D.segments[state.sel];
+    hl.appendChild(sv("path",{d:pathD(s.pts),fill:"none",stroke:"#ffffff","stroke-width":13,"stroke-linecap":"round","stroke-linejoin":"round"}));
+    hl.appendChild(sv("path",{d:pathD(s.pts),fill:"none",stroke:"#1f1d19","stroke-width":9,"stroke-linecap":"round","stroke-linejoin":"round"}));
+    hl.appendChild(sv("path",{d:pathD(s.pts),fill:"none",stroke:s.scored?COLORS[s.stars]:"#a9a396","stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round"}));
+  }
+}
+
+var tip=document.getElementById("tip"),mapbox=document.getElementById("mapbox");
+function showTip(e,s){
+  var t=s.road+", piece "+shortId(s.id)+"\n";
+  t+=s.scored?(STAR_TXT[s.stars]+", confidence "+s.conf):"No photos near this piece";
+  if(D.nmMeta)t+="\nHard braking events: "+(s.nm||0);
+  showTipText(e,t);
+}
+function showTipText(e,t){tip.textContent=t;tip.style.whiteSpace="pre-line";tip.style.display="block";moveTip(e);}
+function moveTip(e){
+  var r=mapbox.getBoundingClientRect();var x=e.clientX-r.left+14,y=e.clientY-r.top+14;
+  var w=tip.offsetWidth,h=tip.offsetHeight;
+  if(x+w>r.width)x=r.width-w-4;if(x<4)x=4;if(y+h>r.height)y=e.clientY-r.top-h-10;if(y<4)y=4;
+  tip.style.left=x+"px";tip.style.top=y+"px";
+}
+function hideTip(){tip.style.display="none";}
+
+function select(i){
+  state.sel=i;applyView();
+  var c=document.getElementById("selcard");c.innerHTML="";
+  if(i==null){c.appendChild(el("div",{class:"hint"},"Click any road piece on the map to see its photo, what the photos showed, and the cheapest fixes for it."));return;}
+  var s=D.segments[i];
+  var h=el("h2",null,s.road+", piece "+shortId(s.id));c.appendChild(h);
+  var line=el("div");
+  if(s.scored){
+    var st=el("span",{class:"stars","aria-label":STAR_TXT[s.stars]},starGlyph(s.stars));
+    line.appendChild(st);
+    line.appendChild(el("span",null," "+STAR_TXT[s.stars]+" for people walking"));
+    line.appendChild(el("span",{class:"badge"},"Confidence: "+s.conf));
+  }else{line.appendChild(el("span",null,"Not scored: no photos near this piece. This is a gap in the free photo coverage."));}
+  c.appendChild(line);
+  if(s.thumb){
+    var im=el("img",{src:s.thumb,alt:"Street photo near road piece "+shortId(s.id),loading:"lazy",style:"margin-top:10px"});
+    c.appendChild(im);
+    var cap=el("div",{class:"cap"},"Photo taken "+s.newest+". Images from Mapillary, CC BY-SA 4.0. ");
+    if(s.link){var a=el("a",{href:s.link,target:"_blank",rel:"noopener"},"Open on Mapillary");cap.appendChild(a);}
+    c.appendChild(cap);
+  }
+  if(s.scored){
+    var tb=el("table",{class:"kv"});var rows=[
+      ["Speed limit (OpenStreetMap)",s.speed+" km/h"],["Footpath",FP_TXT[s.fp]],["Marked crossing",CR_TXT[s.cr]],
+      ["Median",MD_TXT[s.md]],["Street lights",LI_TXT[s.li]],["People walking",PD_TXT[s.pd]],["Photo quality",Q_TXT[s.q]],
+      ["Star rating score (higher is worse)",String(s.risk)],["Decimal stars, iRAP style",String(s.dec)]];
+    if(D.nmMeta)rows.push(["Hard braking events"+(D.nmMeta.demo?" (demo data)":""),String(s.nm||0)]);
+    rows.forEach(function(r){var tr=el("tr");tr.appendChild(el("td",null,r[0]));tr.appendChild(el("td",null,r[1]));tb.appendChild(tr);});
+    c.appendChild(tb);
+    var fx=el("h2",null,"Cheapest fixes here");fx.style.marginTop="12px";c.appendChild(fx);
+    if(s.fixes.length){
+      var ft=el("table");
+      s.fixes.forEach(function(f){var tr=el("tr");tr.appendChild(el("td",null,f.fix));tr.appendChild(el("td",null,f.red+"% less risk"));tr.appendChild(el("td",null,money(f.cost)));ft.appendChild(tr);});
+      c.appendChild(ft);
+      if(s.conf==="low")c.appendChild(el("div",{class:"note",style:"margin-top:6px"},"Low confidence: send an engineer to check before spending."));
+    }else c.appendChild(el("div",{class:"note"},"No fix suggested from what the photos showed."));
+  }
+  if(window.innerWidth<=900)c.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function drawKpis(){
+  var k=document.getElementById("kpis");k.innerHTML="";
+  var scored=D.segments.filter(function(s){return s.scored;});
+  var totLen=D.segments.reduce(function(a,s){return a+s.len;},0), scLen=scored.reduce(function(a,s){return a+s.len;},0);
+  var low=scored.filter(function(s){return s.stars<=2;}).reduce(function(a,s){return a+s.len;},0);
+  var fpClear=scored.filter(function(s){return s.fp==="y";}).length, fpNone=scored.filter(function(s){return s.fp==="n";}).length;
+    var items=[
+    [ (totLen/1000).toFixed(1)+" km", "of road cut into "+D.segments.length+" pieces of up to 100 m. "+scored.length+" have photos ("+Math.round(100*scLen/totLen)+"% of the length)."],
+    [ Math.round(100*low/scLen)+"%", "of the photographed road rates 1 or 2 stars for people walking (iRAP bands, photo estimate)."],
+    [ (D.prog.no_footpath_m/1000).toFixed(1)+" km", "has no footpath seen ("+fpNone+" pieces). Building it would cost roughly "+money(D.prog.no_footpath_cost_low_lakh)+" to "+money(D.prog.no_footpath_cost_lakh)+" at Rs 0.9 to 2 crore per km (see the cost note at the bottom). A clear footpath was seen on only "+fpClear+" pieces." ],
+    [ money(D.cheap.cost), "for all "+D.cheap.n+" spaced crossing and speed table fixes, about "+Math.round(100*D.cheap.cost/SKYWALK_LAKH)+"% of one skywalk (Rs 70 to 75 lakh)."]
+  ];
+  items.forEach(function(it){var d=el("div",{class:"kpi"});d.appendChild(el("div",{class:"n"},it[0]));d.appendChild(el("div",{class:"l"},it[1]));k.appendChild(d);});
+}
+
+function drawLegend(){
+  var L=document.getElementById("legend");L.innerHTML="";
+  if(state.mode==="brake"){
+    [0,1,2,3].forEach(function(n){
+      var b=el("button",{class:"chip","aria-pressed":"false",type:"button"});
+      var i=el("i");i.style.background=BCOL[n];b.appendChild(i);
+      b.appendChild(document.createTextNode(BTXT[n]+" ("+D.segments.filter(function(s){return bbin(s)===n;}).length+")"));
+      b.addEventListener("click",function(){toggleFilter(n,b);});L.appendChild(b);
+    });
+    return;
+  }
+  [1,2,3,4,5].forEach(function(n){
+    var b=el("button",{class:"chip","aria-pressed":"false",type:"button"});
+    var i=el("i");i.style.background=COLORS[n];b.appendChild(i);b.appendChild(document.createTextNode(STAR_TXT[n]+" ("+D.segments.filter(function(s){return s.scored&&s.stars===n;}).length+")"));
+    b.addEventListener("click",function(){toggleFilter(n,b);});L.appendChild(b);
+  });
+  var nb=el("button",{class:"chip none","aria-pressed":"false",type:"button"});nb.appendChild(el("i"));
+  nb.appendChild(document.createTextNode("No photos ("+D.segments.filter(function(s){return !s.scored;}).length+")"));
+  nb.addEventListener("click",function(){toggleFilter("none",nb);});L.appendChild(nb);
+}
+function toggleFilter(v,btn){
+  state.filter=(state.filter===v)?null:v;
+  Array.prototype.forEach.call(document.querySelectorAll("#legend .chip"),function(c){c.setAttribute("aria-pressed","false");});
+  if(state.filter!=null)btn.setAttribute("aria-pressed","true");
+  applyView();
+}
+
+function drawFixTable(){
+  var tb=document.querySelector("#fixtable tbody");tb.innerHTML="";
+  D.fixes.slice(0,D.topN).forEach(function(f,k){
+    var s=D.segments[f.si];
+    var tr=el("tr",{class:"fixrow",tabindex:"0"});
+    var c0=el("td");c0.appendChild(el("span",{class:"num"},String(k+1)));tr.appendChild(c0);
+    var c1=el("td");c1.appendChild(el("div",null,f.fix));c1.appendChild(el("div",{class:"note"},s.road+", piece "+shortId(s.id)+(f.conf==="low"?" (low confidence)":"")));tr.appendChild(c1);
+    tr.appendChild(el("td",null,f.red+"%"));
+    tr.appendChild(el("td",null,money(f.cost)));
+    tr.addEventListener("click",function(){select(f.si);});
+    tr.addEventListener("keydown",function(e){if(e.key==="Enter")select(f.si);});
+    tb.appendChild(tr);
+  });
+}
+
+function drawBars(){
+  var scored=D.segments.filter(function(s){return s.scored;});
+  var tot=scored.reduce(function(a,s){return a+s.len;},0), bar=document.getElementById("starbar");bar.innerHTML="";
+  var parts=[];
+  [1,2,3,4,5].forEach(function(n){
+    var len=scored.filter(function(s){return s.stars===n;}).reduce(function(a,s){return a+s.len;},0);
+    var pct=100*len/tot;parts.push(n+" star: "+pct.toFixed(1)+"%");
+    if(len>0){var d=el("div",{title:STAR_TXT[n]+": "+pct.toFixed(1)+"% of road length"});d.style.width=pct+"%";d.style.background=COLORS[n];
+      if(n>=4)d.className="l";if(pct>=6)d.textContent=n+"★ "+Math.round(pct)+"%";bar.appendChild(d);}
+  });
+  bar.setAttribute("aria-label",parts.join(", "));
+  document.getElementById("starbarnote").textContent="Share of photographed road length: "+parts.join(", ")+". 1 star is the highest risk for people walking.";
+  var fp=document.getElementById("fpbars");fp.innerHTML="";
+  var counts={y:0,p:0,n:0,u:0};scored.forEach(function(s){counts[s.fp]++;});
+  [["n","No footpath seen"],["p","Damaged or partial"],["y","Footpath seen"],["u","Could not tell"]].forEach(function(r){
+    var row=el("div",{class:"hbar"});row.appendChild(el("div",null,r[1]));
+    var t=el("div",{class:"t"});var inner=el("div");inner.style.width=(100*counts[r[0]]/scored.length)+"%";t.appendChild(inner);row.appendChild(t);
+    row.appendChild(el("div",null,String(counts[r[0]])));fp.appendChild(row);
+  });
+}
+
+function drawAllTable(){
+  var tb=document.querySelector("#alltable tbody");tb.innerHTML="";
+  D.segments.slice().map(function(s,i){return [s,i];}).sort(function(a,b){return (a[0].scored?a[0].stars:9)-(b[0].scored?b[0].stars:9);}).forEach(function(p){
+    var s=p[0],tr=el("tr",{class:"fixrow",tabindex:"0"});
+    [s.road,shortId(s.id),s.scored?(s.stars+" ("+starGlyph(s.stars)+")"):"No photos",s.scored?s.conf:"",s.scored?FP_TXT[s.fp]:"",s.scored?CR_TXT[s.cr]:"",s.scored?MD_TXT[s.md]:"",s.speed+" km/h"].forEach(function(t){tr.appendChild(el("td",null,t));});
+    var go=function(){select(p[1]);document.getElementById("selcard").scrollIntoView({behavior:"smooth",block:"nearest"});};
+    tr.addEventListener("click",go);tr.addEventListener("keydown",function(e){if(e.key==="Enter")go();});
+    tb.appendChild(tr);
+  });
+}
+
+load();
+})();
+</script>
+</body>
+</html>
